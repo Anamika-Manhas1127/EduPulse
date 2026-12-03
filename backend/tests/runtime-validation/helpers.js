@@ -5,10 +5,11 @@ const { readStore, writeStore } = require('../../utils/localStore');
 const API_URL = process.env.API_BASE_URL || 'http://127.0.0.1:5000/api';
 const STORE_PATH = path.join(__dirname, '..', '..', 'data', 'db.json');
 
-async function request(endpoint, { method = 'GET', token, body } = {}) {
-  const headers = {};
+async function request(endpoint, { method = 'GET', token, body, origin, requestHeaders = {} } = {}) {
+  const headers = { ...requestHeaders };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = `Bearer ${token}`;
+  if (origin) headers.Origin = origin;
 
   const response = await fetch(`${API_URL}${endpoint}`, {
     method,
@@ -22,7 +23,14 @@ async function request(endpoint, { method = 'GET', token, body } = {}) {
   } catch {
     data = null;
   }
-  return { status: response.status, data };
+  return {
+    status: response.status,
+    data,
+    allowOrigin: response.headers.get('access-control-allow-origin'),
+    allowCredentials: response.headers.get('access-control-allow-credentials'),
+    allowMethods: response.headers.get('access-control-allow-methods'),
+    allowHeaders: response.headers.get('access-control-allow-headers'),
+  };
 }
 
 async function login(email = 'admin@edupulse.edu', password = 'Admin@123') {

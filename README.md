@@ -217,11 +217,12 @@ Base URL: `http://localhost:5000/api`
    - `NODE_ENV=production`
    - `JWT_SECRET=<strong-random-secret>`
    - `MONGODB_URI=<your-mongodb-atlas-uri>` (optional; Demo Mode activates if omitted)
-   - `CLIENT_URL=https://your-vercel-app.vercel.app`
+   - `CLIENT_URL=https://edu-pulse-dun.vercel.app`
 
 ### Frontend on Vercel
 1. Import the GitHub repository in Vercel and set **Root Directory** to `frontend`.
 2. Framework Preset: **Vite** (`npm run build`, output directory: `dist`).
 3. Add Environment Variable in Vercel:
-   - `VITE_API_URL=https://your-render-backend.onrender.com/api`
-4. `frontend/vercel.json` is pre-configured so all React Router routes resolve cleanly without 404s on page refresh.
+   - `VITE_API_URL=https://edupulse-8ilf.onrender.com/api`
+4. Redeploy the Vercel frontend after setting `VITE_API_URL`; Vite embeds this value at build time.
+5. `frontend/vercel.json` is pre-configured so all React Router routes resolve cleanly without 404s on page refresh.
